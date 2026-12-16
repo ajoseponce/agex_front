@@ -1,0 +1,147 @@
+<app-navbar></app-navbar>
+<app-sidebar></app-sidebar>
+<div class="content-wrapper">
+    <!-- Content Header (Page header) -->
+    
+
+    <!-- Main content -->
+    <section class="content">
+      
+        <section class="content-header">
+          <div class="container-fluid">
+          <div class="row mb-2">
+          <div class="col-sm-6">
+          <h1>Usuarios</h1>
+          </div>
+          <div class="col-sm-6">
+          <ol class="breadcrumb float-sm-right">
+          <li class="breadcrumb-item">
+            <button type="button" (click)="crear()" class="btn btn-primary" data-toggle="modal" data-target="#exampleModal">
+              Nuevo Usuario
+            </button>
+          </li>
+          </ol>
+          </div>
+          </div>
+          </div>
+      </section>
+      <!-- Default box -->
+      <div class="card">
+        <div class="card-header">
+          <h3 class="card-title">Usuarios</h3>
+        </div>
+       
+        <div class="card-body">
+            <table class="table table-bordered table-hover">
+                <thead>
+                  <tr>
+                    <th>Usuario</th>
+                    <th>Apellido Nombre</th>
+                    <th>Rol </th>
+                    <th>Agrupacion</th>
+                    <th>Candidato</th>
+                    <th>Telefono</th>
+                    <th>#</th>
+                  
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr *ngFor="let item of datos" >
+                    <td>{{item.usuario}}</td>
+                    <td>{{item.apellido_nombre}}</td>
+                    <td>
+                      {{(item.rol==1)?'Adminnistrador':''}}
+                      {{(item.rol==2)?'Agrupacion':''}}
+                      {{(item.rol==3)?'Candidato/Funcionario':''}}
+                    </td>
+                    <td>{{item.agrupacion}}</td>
+                    <td>{{item.candidato}}</td>
+                    <td>{{item.telefono}}</td>
+                    <td>
+                    <!-- <button type="button"  (click)="getUsuario(item.id_usuario)" class="btn btn-warning" data-toggle="modal" data-target="#exampleModal" >Editar</button>
+                    </td> -->
+                  </tr>
+                  
+                </tbody>
+              </table>
+              
+        </div>
+        <!-- /.card-body -->
+        <div class="card-footer">
+          AGEX
+        </div>
+        <!-- /.card-footer-->
+      </div>
+      <!-- /.card -->
+
+    </section>
+    <!-- /.content -->
+  </div>
+  <div class="modal fade" id="exampleModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="exampleModalLabel">{{accion}} Usuario</h5>
+          <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+            <span aria-hidden="true">&times;</span>
+          </button>
+        </div>
+        <div class="modal-body">
+          <div class="card">
+            
+            <div class="card-body">
+              <form id="contactForm" [formGroup]="form" (ngSubmit)="accion_form()" >
+                <div class="mb-3">
+                  <label class="form-label">Nombre Usuario</label>
+                  <input type="text" class="form-control"  value="{{usuario}}"  formControlName="usuario" required/>
+                  
+                </div>
+                <div class="mb-3">
+                  <label for="exampleFormControlInput1" class="form-label">Apellido nombre</label>
+                  <input type="text" value="{{apellido_nombre}}"  class="form-control" formControlName="apellido_nombre" >
+                  <input type="hidden" value="{{id_usuario}}" formControlName="id_usuario" >
+                  
+                </div>
+                <div class="mb-3">
+                    <label for="exampleFormControlInput1" class="form-label">Telefono</label>
+                    <input type="text" value="{{telefono}}"  class="form-control" formControlName="telefono" >
+                  </div>
+                <div class="mb-3">
+                  <label for="exampleFormControlInput1" class="form-label">Rol</label>
+                  <select (change)="selecciona_rol($event)" value="{{rol}}" id="rol" formControlName="rol" class="form-control">
+                    <option value="">Seleccione una opcion</option>
+                    <option value="1">Administrador</option>
+                    <option value="2">Agrupacion</option>
+                    <option value="3">Candidatos</option>
+                    <option value="4">Agenda</option>
+                  </select>
+                </div>
+                <div class="mb-3">
+                    <label for="rolDatalist" class="form-label">Agrupacion</label>
+                    <ng-select [readonly]="des_agrupacion" formControlName="id_agrupacion">
+                      <ng-option *ngFor="let c of agrupaciones" [value]="c.id">{{c.nombre}}</ng-option>
+                   </ng-select>
+                  </div>
+                  <div  class="mb-4">
+                    <label for="rolDatalist" class="form-label">Candidato</label>
+                    <select [disabled]="true" formControlName="id_candidato" class="form-control">
+                    <option *ngFor="let c of candidatos" value="{{c.id}}"> {{ c.nombre }}</option>
+                    </select>
+                  </div>
+                
+                <div class="row">
+                  <div class="col-4">
+                    <button type="submit" [disabled]="form.invalid" class="btn btn-primary">Guardar</button>
+                  </div>
+                  <!-- /.col -->
+                </div>
+              </form>
+            </div>
+           
+          </div>
+        </div>
+        
+      </div>
+    </div>
+  </div>
+<app-footer></app-footer>

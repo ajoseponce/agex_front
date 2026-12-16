@@ -1,0 +1,42 @@
+/* Paleta institucional AGEX */
+:root {
+  --agex-green: #009c4c;
+  --agex-green-dark: #007e3d;
+  --agex-green-focus: rgba(0, 156, 76, 0.35);
+}
+
+.btn-primary,
+.btn-primary:disabled {
+  background-color: var(--agex-green) !important;
+  border-color: var(--agex-green) !important;
+  color: #fff !important;
+}
+
+.btn-primary:hover,
+.btn-primary:focus,
+.btn-primary:not(:disabled):not(.disabled):active,
+.btn-primary:not(:disabled):not(.disabled).active {
+  background-color: var(--agex-green-dark) !important;
+  border-color: var(--agex-green-dark) !important;
+  box-shadow: 0 0 0 0.2rem var(--agex-green-focus) !important;
+}
+
+.card-primary.card-outline {
+  border-top-color: var(--agex-green) !important;
+}
+
+.card-primary:not(.card-outline) > .card-header,
+.bg-primary,
+.nav-pills .nav-link.active,
+.nav-pills .show > .nav-link,
+.page-item.active .page-link {
+  background-color: var(--agex-green) !important;
+}
+
+.page-link {
+  color: var(--agex-green);
+}
+
+.page-link:focus {
+  box-shadow: 0 0 0 0.2rem var(--agex-green-focus);
+}

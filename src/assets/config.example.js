@@ -1,0 +1,3 @@
+window.__env = {
+  MAPBOX_ACCESS_TOKEN: 'replace_with_your_mapbox_public_token'
+};

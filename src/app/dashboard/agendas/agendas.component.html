@@ -1,0 +1,308 @@
+<app-navbar></app-navbar>
+<app-sidebar></app-sidebar>
+<div class="content-wrapper agenda-page">
+    <!-- Content Header (Page header) -->
+
+
+    <!-- Main content -->
+    <section class="content">
+        <section class="content-header">
+            <div class="container-fluid">
+            <div class="row mb-2">
+            <div class="col-sm-6">
+            <h1>Agenda Completa</h1>
+            </div>
+            <div class="col-sm-6">
+            <ol class="breadcrumb float-sm-right">
+            <li class="breadcrumb-item"><button type="button" (click)="crear()" class="btn btn-primary" data-toggle="modal" data-target="#exampleModal">
+                Nuevo Evento
+              </button></li>
+            </ol>
+            </div>
+            </div>
+            </div>
+        </section>
+      <!-- Default box -->
+      <section class="report-filter-card" aria-label="Búsqueda avanzada">
+
+          <form [formGroup]="form_busqueda" >
+          <div class="row">
+
+              <div class="col-12 col-sm-6 col-lg-2">
+                <label for="exampleFormControlInput1" class="form-label">Desde</label>
+                <input type="date" (change)="busqueda()" class="form-control" formControlName="fecha_desde">
+
+              </div>
+              <div class="col-12 col-sm-6 col-lg-2">
+                <label for="exampleFormControlInput1" class="form-label">Hasta</label>
+                <input type="date" (change)="busqueda()"  class="form-control" formControlName="fecha_hasta">
+
+              </div>
+              <div class="col-12 col-sm-6 col-lg-3">
+                <label for="exampleFormControlInput1" class="form-label">Candidato</label>
+                <!-- <select (change)="busqueda()" formControlName="id_candidato_filtro" class="form-control" >
+                <option selected  >Seleccionar un candidato</option>
+                <option *ngFor="let c of candidatos" value="{{c.id}}"> {{ c.nombre }}</option>
+                </select> -->
+                <ng-select
+                    [items]="candidatos"
+                    bindLabel="nombre"
+                    bindValue="id"
+                    [(ngModel)]="selectedValuesCandidatosFiltro"
+                    placeholder="Seleccione un candidatos"
+                    [multiple]="true"
+                    (change)="onChangeFiltro($event)">
+                  </ng-select>
+              </div>
+              <div class="col-12 col-sm-6 col-lg-2">
+                <label for="exampleFormControlInput1" class="form-label">Circuito</label>
+                <select  (change)="busqueda()"  formControlName="id_circuito_filtro" class="form-control">
+                  <option value="">Seleccione una opcion</option>
+                  <option value="1">1</option>
+                  <option value="2">2</option>
+                  <option value="3">3</option>
+                  <option value="3A">3A</option>
+                  <option value="4">4</option>
+                  <option value="4A">4A</option>
+                  <option value="4B">4B</option>
+                  <option value="5">5</option>
+                  <option value="6">6</option>
+                  <option value="7">7</option>
+                  <option value="7A">7A</option>
+                </select>
+              </div>
+              <div class="col-12 col-lg-3">
+                <label for="exampleFormControlInput1" class="form-label">Agrupacion</label>
+               <ng-select  (change)="busqueda()" formControlName="id_agrupacion_filtro">
+                  <ng-option *ngFor="let c of agrupaciones" [value]="c.id">{{c.nombre}}</ng-option>
+               </ng-select>
+              </div>
+           </div>
+          </form>
+      </section>
+      <div class="card agenda-results-card">
+        <div class="card-body">
+          <table id="myTable" class="table table-bordered table-hover">
+            <thead>
+              <tr>
+                <th colspan="7">Cantidad: <strong>{{datos.length}}</strong> </th>
+                <th colspan="1"><button (click)="exportData(datos, 'agendas')" class="btn btn-success btn-sm">Exportar a Excel</button>
+                </th>
+              </tr>
+              <tr>
+                <th>Fecha y hora </th>
+                <th>Tipo de Reunion </th>
+                <th>Candidatos</th>
+                <th>Agrupacion </th>
+                <th>Referente / Numero </th>
+                <th>Direccion </th>
+                <th>Ubic. </th>
+                <th>&nbsp;</th>
+              </tr>
+
+            </thead>
+            <tbody>
+
+                  <tr *ngFor="let item of datos" [ngClass]="item.estado=='B'?'clasebaja':''">
+                    <td>{{item.fecha}} {{item.hora}}</td>
+                    <td >{{item.tipo_reunion}}</td>
+                    <td [ngClass]="item.avisa_candidato=='S'?'claseavisado':''">{{item.candidatos}}
+                      <!-- <button type="button"  *ngIf="item.avisa_candidato=='N'"  (click)="avisa_candidato(item.id)" class="btn btn-success btn-sm" >Avisado</button> -->
+                    </td>
+                    <td [ngClass]="item.avisa_agrupacion=='S'?'claseavisado':''">{{item.agrupacion}}
+                      <button type="button" *ngIf="item.avisa_agrupacion=='N'" (click)="avisa_agrupacion(item.id)" class="btn btn-success btn-sm" >Avisado</button>
+                    </td>
+                    <td>{{item.referente_nombre}} {{item.referente_telefono}}</td>
+                    <td>{{item.direccion}}</td>
+                    <td>
+
+                      <a *ngIf="item.ubicacion" class="map-link" target="_blank" rel="noopener noreferrer" href="https://www.google.com/maps/search/?api=1&query={{ item.ubicacion }}&zoom=20'" aria-label="Abrir ubicación en el mapa" title="Ver en mapa">
+                        <i class="fas fa-map-marked-alt" aria-hidden="true"></i>
+                      </a>
+                    </td>
+                    <td>
+                    <ng-container *ngIf="item.estado !== 'B'; else agendaDadaDeBaja">
+                      <button type="button" (click)="getAgenda(item.id)" class="btn btn-agenda-edit" data-toggle="modal" data-target="#exampleModal">Editar</button>
+                      <button type="button" (click)="AnulaAgenda(item.id)" class="btn btn-agenda-cancel">Anular</button>
+                    </ng-container>
+                    <ng-template #agendaDadaDeBaja>
+                      <button type="button" (click)="ReactivarAgenda(item.id)" class="btn btn-success">Reactivar</button>
+                    </ng-template>
+                    </td>
+                  </tr>
+
+
+
+            </tbody>
+          </table>
+
+        </div>
+        <!-- /.card-body -->
+        <div class="card-footer">
+          AGEX
+        </div>
+        <!-- /.card-footer-->
+      </div>
+      <!-- /.card -->
+
+    </section>
+    <!-- /.content -->
+  </div>
+  <div class="modal fade bd-example-modal-lg" id="exampleModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="exampleModalLabel">{{accion}} Agenda</h5>
+          <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+            <span aria-hidden="true">&times;</span>
+          </button>
+        </div>
+        <div class="modal-body">
+          <div class="card">
+
+            <div class="card-body">
+              <form action="#" [formGroup]="form" (ngSubmit)="accion_form()"  method="post">
+                <div class="row">
+                  <div class="col-3">
+                    <label for="exampleFormControlInput1" class="form-label">Fecha</label>
+                    <input type="date" required="required" class="form-control" formControlName="fecha">
+
+                  </div>
+                  <div class="col-3">
+                    <label for="exampleFormControlInput1" class="form-label">Hora</label>
+                    <input type="time"  class="form-control" formControlName="hora" >
+
+                  </div>
+                  <div class="col-3">
+                    <label for="exampleFormControlInput1" class="form-label">Direccion</label>
+                    <input type="text" class="form-control" formControlName="direccion" >
+
+                  </div>
+                  <div class="col-3">
+                    <label for="exampleFormControlInput1" class="form-label">Ubicacion</label>
+                    <input type="text"  class="form-control" formControlName="ubicacion" >
+
+                  </div>
+                </div>
+                <div class="row">
+
+                  <div class="col-9">
+                    <input type="hidden" readonly value="{{id_agenda}}" formControlName="id_agenda" >
+                    <label for="exampleFormControlInput1" class="form-label">Tematica</label>
+                    <input type="text" required="required" class="form-control" formControlName="tematica">
+
+                  </div>
+                  <div class="col-3">
+                    <label for="exampleFormControlInput1" class="form-label">Tipo de Reunion</label>
+                    <select id="tipo_reunion" formControlName="tipo_reunion" class="form-control">
+                      <option value="">Seleccione una opcion</option>
+                      <option value="Reunion">Reunion</option>
+                      <option value="Caminata">Caminata</option>
+                      <option value="Operativo">Operativo</option>
+                      <option value="Talleres">Talleres</option>
+                      <option value="Deportiva">Deportiva</option>
+                      <option value="Carpa">Carpa</option>
+
+                    </select>
+                  </div>
+                </div>
+                <div class="row">
+
+                  <div class="col-4">
+                    <label for="exampleFormControlInput1" class="form-label">Referente</label>
+                    <input type="text" value="{{referente_nombre}}"  class="form-control" formControlName="referente_nombre" >
+                    <input type="hidden" readonly formControlName="id_agenda" >
+                  </div>
+                  <div class="col-4">
+                    <label for="exampleFormControlInput1" class="form-label">Referente Telefono</label>
+                    <input type="text"  class="form-control" formControlName="referente_telefono" >
+
+                  </div>
+                  <div class="col-4">
+                    <label for="exampleFormControlInput1" class="form-label">Cantidad de personas</label>
+                    <input type="text"  class="form-control" formControlName="cantidad_personas" >
+
+                  </div>
+                </div>
+                <div class="row">
+
+                  <div class="col-2">
+                    <label for="exampleFormControlInput1" class="form-label">Circuito</label>
+                    <select id="id_circuito" formControlName="id_circuito" class="form-control">
+                      <option value="">Seleccione una opcion</option>
+                      <option value="1">1</option>
+                      <option value="2">2</option>
+                      <option value="3">3</option>
+                      <option value="3A">3A</option>
+                      <option value="4">4</option>
+                      <option value="4A">4A</option>
+                      <option value="4B">4B</option>
+                      <option value="5">5</option>
+                      <option value="6">6</option>
+                      <option value="7">7</option>
+                      <option value="7A">7A</option>
+                    </select>
+                  </div>
+                  <div class="col-7">
+
+                  <label for="rolDatalist" class="form-label">Candidatos</label>
+                  <ng-select
+                    [items]="candidatos"
+                    bindLabel="nombre"
+                    bindValue="id"
+                    [(ngModel)]="selectedValuesCandidatos"
+                    placeholder="Seleccione un candidatos"
+                    [multiple]="true"
+                    (change)="onChange($event)">
+                  </ng-select>
+                  </div>
+                  <div class="col-3">
+                    <label for="rolDatalist" class="form-label">Agrupacion</label>
+                    <ng-select  formControlName="id_agrupacion"  name="id_agrupacion">
+                      <ng-option *ngFor="let c of agrupaciones" [value]="c.id">{{c.nombre}}</ng-option>
+                   </ng-select>
+                  </div>
+
+                </div>
+                <div class="col-12">
+                  <table class="table table-bordered table-sm">
+                    <thead class="table-light">
+                      <tr>
+                        <th>Nombre</th>
+                        <th>Tipo</th>
+                        <th>Acción</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr *ngFor="let candidato of candidatosEnAgenda">
+                        <td>{{ candidato.nombre }}</td>
+                        <td>{{ candidato.tipo_candidato }}</td>
+                        <td>
+                          <button class="btn btn-danger btn-sm" (click)="eliminarCandidatoDeAgenda(candidato.id)">
+                            <i class="fa fa-trash"></i>
+                          </button>
+                        </td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+                <div class="row">
+                  <div class="col-3">
+                    <br>
+                    <button type="button" (click)="accion_form()"  class="btn btn-primary" data-dismiss="modal">Guardar</button>
+
+                  </div>
+
+
+                  <!-- /.col -->
+                </div>
+              </form>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+<app-footer></app-footer>

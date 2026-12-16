@@ -1,0 +1,134 @@
+<app-navbar></app-navbar>
+<app-sidebar></app-sidebar>
+<div class="content-wrapper">
+    <!-- Content Header (Page header) -->
+    
+
+    <!-- Main content -->
+    <section class="content">
+      <section class="content-header">
+        <div class="container-fluid">
+        <div class="row mb-2">
+        <div class="col-sm-6">
+        <h1>Agrupaciones</h1>
+        </div>
+        <div class="col-sm-6">
+        <ol class="breadcrumb float-sm-right">
+        <li class="breadcrumb-item">
+          <button type="button" (click)="crear()" class="btn btn-primary" data-toggle="modal" data-target="#exampleModal">
+            Nueva Agrupacion
+          </button>
+        </li>
+        </ol>
+        </div>
+        </div>
+        </div>
+    </section>
+      <!-- Default box -->
+      <div class="card">
+        <div class="card-header">
+          <h3 class="card-title">Listado</h3>
+          
+        </div>
+        
+        <div class="card-body">
+            <table id="myTable" class="table table-bordered table-hover">
+                <thead>
+                  <tr>
+                    <th>Nombre</th>
+                    <th>Circuito</th>
+                    <th>Referente </th>
+                    <th>Num. Ref. </th>
+                    <th>Agenda </th>
+                    <th>Num. Agenda </th>
+                  </tr>
+                </thead>
+                <tbody>
+
+                  <tr *ngFor="let item of datos" >
+                    <td>{{item.nombre}}</td>
+                    <td>{{item.circuito}}</td>
+                    <td>{{item.referente}}</td>
+                    <td>{{item.referente_numero}}</td>
+                    <td>{{item.contacto}}</td>
+                    <td>{{item.contacto_numero}}</td>
+                    <td>
+                    <button type="button"  (click)="getAgrupacion(item.id)" class="btn btn-warning" data-toggle="modal" data-target="#exampleModal" >Editar</button>
+                    </td>
+                  </tr>
+                  
+                </tbody>
+              </table>
+              
+        </div>
+        <!-- /.card-body -->
+        <div class="card-footer">
+          WarRoom
+        </div>
+        <!-- /.card-footer-->
+      </div>
+      <!-- /.card -->
+
+    </section>
+    <!-- /.content -->
+  </div>
+  <div class="modal fade" id="exampleModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="exampleModalLabel">{{accion}} Agrupacion</h5>
+          <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+            <span aria-hidden="true">&times;</span>
+          </button>
+        </div>
+        <div class="modal-body">
+          <div class="card">
+            
+            <div class="card-body">
+              <form action="#" [formGroup]="form" (ngSubmit)="accion_form()"  method="post">
+                <div class="mb-3">
+                  <label for="exampleFormControlInput1" class="form-label">Nombre</label>
+                  <input type="text" value="{{nombre}}" required="required" class="form-control" formControlName="nombre">
+                  <input type="hidden" readonly value="{{id_agrupacion}}" formControlName="id_agrupacion" >
+                  
+                </div>
+                <div class="mb-3">
+                  <label for="exampleFormControlInput1" class="form-label">Referente</label>
+                  <input type="text" value="{{referente}}"  class="form-control" formControlName="referente" >
+                </div>
+                <div class="mb-3">
+                  <label for="exampleFormControlInput1" class="form-label">Referente Numero</label>
+                  <input type="text" value="{{referente_numero}}"  class="form-control" formControlName="referente_numero" >
+                </div>
+                <div class="mb-3">
+                  <label for="exampleFormControlInput1" class="form-label">Referente Agenda</label>
+                  <input type="text" value="{{contacto}}"  class="form-control" formControlName="contacto" >
+                </div>
+                <div class="mb-3">
+                  <label for="exampleFormControlInput1" class="form-label">Agenda Numero</label>
+                  <input type="text" value="{{contacto_numero}}"  class="form-control" formControlName="contacto_numero" >
+                </div>
+                <div class="mb-3">
+                  <label for="exampleFormControlInput1" class="form-label">Color</label>
+                  <input type="color" value="{{color}}"  class="form-control" formControlName="color" >
+                </div>
+                
+                
+                <div class="row">
+                  
+                  <div class="col-4">
+                    <button type="button" (click)="accion_form()"  class="btn btn-primary" data-dismiss="modal">Guardar</button>
+                  </div>
+                  <!-- /.col -->
+                </div>
+              </form>
+            </div>
+           
+          </div>
+        </div>
+        
+      </div>
+    </div>
+  </div>
+  
+<app-footer></app-footer>

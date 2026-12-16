@@ -1,0 +1,93 @@
+<aside class="main-sidebar sidebar-dark-primary elevation-4">
+    <!-- Brand Logo -->
+    <a href="/dashboard" class="brand-link" aria-label="AGEX">
+      <img src="assets/brand/agex-logo.png" alt="AGEX" class="brand-image">
+    </a>
+
+    <!-- Sidebar -->
+    <div class="sidebar">
+     
+      <nav class="mt-2">
+        <ul class="nav nav-pills nav-sidebar flex-column" data-widget="treeview" role="menu" data-accordion="false">
+          <li  *ngIf="rol=='1' ||  rol=='4'" class="nav-item">
+            <a href="dashboard/agendas" class="nav-link">
+              <i class="nav-icon fas fa-calendar"></i>
+              <p>
+                Agenda
+                <i class="right fas fa-angle-left"></i>
+              </p>
+            </a>
+          </li>
+          <li  *ngIf="rol=='2'" class="nav-item">
+            <a href="dashboard/agendasagrupacion" class="nav-link">
+              <i class="nav-icon fas fa-calendar"></i>
+              <p>
+                Agenda
+                <i class="right fas fa-angle-left"></i>
+              </p>
+            </a>
+          </li>
+          <li *ngIf="rol=='1' ||  rol=='4'" class="nav-item">
+            <a href="dashboard/reportegral" class="nav-link">
+              <i class="nav-icon fas fa-flag"></i>
+              <p>
+               Reporte General
+                <i class="right fas fa-angle-left"></i>
+              </p>
+            </a>
+          </li>
+          <li *ngIf="rol=='1'" class="nav-item">
+            <a href="dashboard/reportegrafico" class="nav-link">
+              <i class="nav-icon fas fa-chart-pie"></i>
+              <p>
+               Reporte Grafico
+                <i class="right fas fa-angle-left"></i>
+              </p>
+            </a>
+          </li>
+          <li  *ngIf="rol=='1' ||  rol=='4'" class="nav-item">
+            <a href="dashboard/maps" class="nav-link">
+              <i class="nav-icon fas fa-map"></i>
+              <p>
+                Mapa de Agenda
+                <i class="right fas fa-angle-left"></i>
+              </p>
+            </a>
+            
+          </li>
+          <li  *ngIf="rol=='1'" class="nav-item">
+            <a href="dashboard/candidatos" class="nav-link">
+              <i class="nav-icon fas fa-user-friends"></i>
+              <p>
+                Candidatos
+                <i class="right fas fa-angle-left"></i>
+              </p>
+            </a>
+          </li>
+          
+          <li  *ngIf="rol=='1'" class="nav-item">
+            <a href="dashboard/agrupaciones" class="nav-link">
+              <i class="nav-icon fas fa-users"></i>
+              <p>Agrupaciones 
+                <i class="right fas fa-angle-left"></i>
+              </p>
+            </a>
+          </li>
+          
+          <li  *ngIf="rol=='1'" class="nav-item">
+            <a href="dashboard/usuarios" class="nav-link">
+              <i class="nav-icon fas fa-user"></i>
+              <p>
+                Usuarios
+                <i class="right fas file-chart-pie"></i>
+              </p>
+            </a>
+          </li>
+          
+          
+        </ul>
+      </nav>
+      <!-- /.sidebar-menu -->
+    </div>
+    <!-- /.sidebar -->
+  </aside>

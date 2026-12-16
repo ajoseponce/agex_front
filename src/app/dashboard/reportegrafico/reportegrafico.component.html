@@ -1,0 +1,57 @@
+<app-navbar></app-navbar>
+<app-sidebar></app-sidebar>
+
+<div class="content-wrapper report-chart-page">
+    <section class="report-filter-card" aria-label="Búsqueda avanzada">
+            
+            <form [formGroup]="form_busqueda" >
+                <div class="row">
+                  <div class="col-12 col-sm-6 col-lg-2">
+                    <label for="exampleFormControlInput1" class="form-label">Desde</label>
+                    <input type="date"  (change)="busqueda()" class="form-control" formControlName="fecha_desde">
+                    
+                  </div>
+                  <div class="col-12 col-sm-6 col-lg-2">
+                    <label for="" class="form-label">Hasta</label>
+                    <input type="date"  (change)="busqueda()" class="form-control" formControlName="fecha_hasta">
+                    
+                  </div> 
+                  <div class="col-12 col-sm-6 col-lg-3">
+                    <label for="exampleFormControlInput1" class="form-label">Candidato</label>
+                    <select  (change)="busqueda()" formControlName="id_candidato_filtro" class="form-control" >
+                    <option selected  >Seleccionar un candidato</option>
+                    <option *ngFor="let c of candidatos" value="{{c.id}}"> {{ c.nombre }}</option>
+                    </select>
+                    
+                  </div>
+                  <div class="col-12 col-sm-6 col-lg-2">
+                    <label for="exampleFormControlInput1" class="form-label">Circuito</label>
+                    <select  (change)="busqueda()"  formControlName="id_circuito_filtro" class="form-control">
+                      <option value="">Seleccione una opcion</option>
+                      <option value="1">1</option>
+                      <option value="2">2</option>
+                      <option value="3">3</option>
+                      <option value="3A">3A</option>
+                      <option value="4">4</option>
+                      <option value="4A">4A</option>
+                      <option value="4B">4B</option>
+                      <option value="5">5</option>
+                      <option value="6">6</option>
+                      <option value="7">7</option>
+                      <option value="7A">7A</option>
+                    </select>
+                  </div> 
+                  <div class="col-12 col-lg-3">
+                      <label for="exampleFormControlInput1" class="form-label">Agrupacion</label>
+                      <ng-select  (change)="busqueda()" formControlName="id_agrupacion_filtro">
+                          <ng-option *ngFor="let c of agrupaciones" [value]="c.id">{{c.nombre}}</ng-option>
+                      </ng-select>
+                  </div>
+                </div>
+            </form>
+            
+    </section>
+    <section class="chart-card">
+      <canvas id="MyChart">{{ chart }}</canvas>
+    </section>
+</div>
